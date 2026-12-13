@@ -1,0 +1,12 @@
+File: users-bad.csv
+Data rows: 8
+Row count: expected 20, got 8
+Row 3: Duplicate email bad01@example.com
+Row 4: Invalid email invalid-email
+Row 5: Invalid age 0
+Row 6: Invalid age 120
+Row 7: Empty field name
+Row 8: Age is not an integer
+Row 9: Empty field country
+Total errors: 8
+RESULT: FAIL

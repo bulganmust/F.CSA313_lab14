@@ -1,0 +1,15 @@
+Generate a synthetic CSV dataset of exactly 20 fictional users.
+
+Columns:
+name,email,age,country,role
+
+Requirements:
+- Exactly 20 data rows, excluding the header.
+- All identities must be fictional.
+- No real personal information.
+- Use example.com email addresses.
+- Every email must be unique and valid.
+- Age must be an integer between 1 and 119.
+- No empty fields.
+- Roles: admin, user, viewer.
+- Return only CSV content without Markdown fences.

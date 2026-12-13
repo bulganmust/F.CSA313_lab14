@@ -1,0 +1,9 @@
+name,email,age,country,role
+Test Bad 01,bad01@example.com,25,Mongolia,user
+Test Bad 02,bad01@example.com,30,Japan,user
+Test Bad 03,invalid-email,22,Korea,viewer
+Test Bad 04,bad04@example.com,0,Canada,user
+Test Bad 05,bad05@example.com,120,Germany,user
+,bad06@example.com,24,France,viewer
+Test Bad 07,bad07@example.com,abc,Australia,user
+Test Bad 08,bad08@example.com,28,,admin
