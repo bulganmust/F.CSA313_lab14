@@ -128,3 +128,45 @@ AI-ийн санал болгосон засварыг оюутан ажиллу
 - results/pytest-ai-code-only.txt
 - results/pytest-ai-code-only-verified.txt
 
+
+## Ажил 3 — AI self-healing ба семантик локатор
+
+| Туршилт | Үр дүн | Нотолгоо |
+|---|---|---|
+| V1 ID locator | 1 passed (1.6s) | results/pw-v1.txt |
+| V2 ID locator | 1 failed, TimeoutError | results/pw-v2-broken.txt |
+| V2 self-healing | 1 passed (1.6s) | results/pw-v2-healed.txt |
+| V1 semantic | 1 passed (897ms) | results/pw-semantic-v1.txt |
+| V2 semantic | 1 passed (913ms) | results/pw-semantic-v2.txt |
+| Final suite | 3 passed (1.2s) | results/pw-final.txt |
+
+### AI-ийн санал
+
+AI: ChatGPT GPT-6.2
+Prompt болон хариулт: prompts/ajil3.md
+
+Хуучин локатор: #loginBtn
+
+Шинэ локатор:
+form.auth-form button.btn-primary[type="submit"]
+
+Семантик локатор:
+getByRole('button', { name: 'Нэвтрэх', exact: true })
+
+### Дүгнэлт
+
+V2 дизайнд loginBtn ID устсан тул хуучин тест
+10000ms хүлээгээд TimeoutError өгсөн.
+AI шинэ DOM бүтцэд тулгуурлан CSS локатор санал болгосон.
+Шинэ локатор V2 дээр амжилттай ажилласан боловч
+CSS class дахин өөрчлөгдвөл эвдрэх боломжтой.
+Семантик локатор нь товчны зориулалт болон нэрээр
+хайдаг тул V1, V2 хоёуланд амжилттай ажилласан.
+Self-healing нь эвдэрсэн тестийг засах арга бол
+семантик локатор нь эвдрэлээс урьдчилан сэргийлэх арга юм.
+
+AI локатор болон тестийн код санал болгосон.
+Оюутан тестүүдийг ажиллуулж үр дүнг баталгаажуулсан.
+Энэ туршилт нь автомат runtime healing биш,
+AI-ийн саналд тулгуурласан локаторын засвар юм.
+
