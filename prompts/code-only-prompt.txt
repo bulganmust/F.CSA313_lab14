@@ -1,0 +1,22 @@
+Generate pytest unit tests for the following Python code.
+Infer expected behaviour from the implementation.
+Include positive, negative and boundary cases.
+Do not modify the source code.
+Return only runnable Python test code.
+
+def is_valid_email(email):
+    if "@" not in email:
+        return False
+    if email.endswith("@test.com"):
+        return False
+    return True
+
+
+def password_strength(pw):
+    if len(pw) < 8:
+        return "weak"
+    has_digit = any(c.isdigit() for c in pw)
+    has_alpha = any(c.isalpha() for c in pw)
+    if has_digit and has_alpha:
+        return "strong"
+    return "medium"

@@ -1,0 +1,196 @@
+============================= test session starts ==============================
+platform linux -- Python 3.14.4, pytest-9.2.0, pluggy-1.7.0 -- /home/bulgan/lab14-ai-qa/venv/bin/python3
+cachedir: .pytest_cache
+rootdir: /home/bulgan/lab14-ai-qa
+configfile: pyproject.toml
+collecting ... collected 39 items
+
+tests_ai/test_validators.py::test_valid_email[a@b.co] PASSED             [  2%]
+tests_ai/test_validators.py::test_valid_email[user@example.com] PASSED   [  5%]
+tests_ai/test_validators.py::test_valid_email[first.last@example.org] PASSED [  7%]
+tests_ai/test_validators.py::test_valid_email[user@mail.example.com] PASSED [ 10%]
+tests_ai/test_validators.py::test_valid_email[a+b@example.net] PASSED    [ 12%]
+tests_ai/test_validators.py::test_missing_at[] PASSED                    [ 15%]
+tests_ai/test_validators.py::test_missing_at[example.com] PASSED         [ 17%]
+tests_ai/test_validators.py::test_missing_at[user.example.com] PASSED    [ 20%]
+tests_ai/test_validators.py::test_multiple_at[a@@b.com] FAILED           [ 23%]
+tests_ai/test_validators.py::test_multiple_at[a@b@c.com] FAILED          [ 25%]
+tests_ai/test_validators.py::test_multiple_at[a@b.com@c.org] FAILED      [ 28%]
+tests_ai/test_validators.py::test_missing_domain_dot[user@localhost] FAILED [ 30%]
+tests_ai/test_validators.py::test_missing_domain_dot[user@example] FAILED [ 33%]
+tests_ai/test_validators.py::test_missing_domain_dot[user@] FAILED       [ 35%]
+tests_ai/test_validators.py::test_missing_domain_dot[first.last@example] FAILED [ 38%]
+tests_ai/test_validators.py::test_empty_local_part[@example.com] FAILED  [ 41%]
+tests_ai/test_validators.py::test_empty_local_part[@b.co] FAILED         [ 43%]
+tests_ai/test_validators.py::test_blocked_domain[user@test.com] PASSED   [ 46%]
+tests_ai/test_validators.py::test_blocked_domain[admin@test.com] PASSED  [ 48%]
+tests_ai/test_validators.py::test_weak_password[] PASSED                 [ 51%]
+tests_ai/test_validators.py::test_weak_password[a] PASSED                [ 53%]
+tests_ai/test_validators.py::test_weak_password[1234567] PASSED          [ 56%]
+tests_ai/test_validators.py::test_weak_password[abc1234] PASSED          [ 58%]
+tests_ai/test_validators.py::test_weak_password[abcdefg] PASSED          [ 61%]
+tests_ai/test_validators.py::test_medium_password[abcdefgh] PASSED       [ 64%]
+tests_ai/test_validators.py::test_medium_password[12345678] PASSED       [ 66%]
+tests_ai/test_validators.py::test_medium_password[!!!!!!!!] PASSED       [ 69%]
+tests_ai/test_validators.py::test_medium_password[abcdefghijk] PASSED    [ 71%]
+tests_ai/test_validators.py::test_medium_password[1234567890] PASSED     [ 74%]
+tests_ai/test_validators.py::test_medium_password[abcd!!!!] PASSED       [ 76%]
+tests_ai/test_validators.py::test_medium_password[1234!!!!] PASSED       [ 79%]
+tests_ai/test_validators.py::test_strong_password[abcdefg1] PASSED       [ 82%]
+tests_ai/test_validators.py::test_strong_password[a1234567] PASSED       [ 84%]
+tests_ai/test_validators.py::test_strong_password[abc12345] PASSED       [ 87%]
+tests_ai/test_validators.py::test_strong_password[Password123] PASSED    [ 89%]
+tests_ai/test_validators.py::test_strong_password[a1!!!!!!] PASSED       [ 92%]
+tests_ai/test_validators.py::test_password_length_boundary PASSED        [ 94%]
+tests_ai/test_validators.py::test_password_digit_boundary PASSED         [ 97%]
+tests_ai/test_validators.py::test_password_letter_boundary PASSED        [100%]
+
+=================================== FAILURES ===================================
+__________________________ test_multiple_at[a@@b.com] __________________________
+
+email = 'a@@b.com'
+
+    @pytest.mark.parametrize("email", [
+        "a@@b.com",
+        "a@b@c.com",
+        "a@b.com@c.org",
+    ])
+    def test_multiple_at(email):
+>       assert is_valid_email(email) is False
+E       AssertionError: assert True is False
+E        +  where True = is_valid_email('a@@b.com')
+
+tests_ai/test_validators.py:32: AssertionError
+_________________________ test_multiple_at[a@b@c.com] __________________________
+
+email = 'a@b@c.com'
+
+    @pytest.mark.parametrize("email", [
+        "a@@b.com",
+        "a@b@c.com",
+        "a@b.com@c.org",
+    ])
+    def test_multiple_at(email):
+>       assert is_valid_email(email) is False
+E       AssertionError: assert True is False
+E        +  where True = is_valid_email('a@b@c.com')
+
+tests_ai/test_validators.py:32: AssertionError
+_______________________ test_multiple_at[a@b.com@c.org] ________________________
+
+email = 'a@b.com@c.org'
+
+    @pytest.mark.parametrize("email", [
+        "a@@b.com",
+        "a@b@c.com",
+        "a@b.com@c.org",
+    ])
+    def test_multiple_at(email):
+>       assert is_valid_email(email) is False
+E       AssertionError: assert True is False
+E        +  where True = is_valid_email('a@b.com@c.org')
+
+tests_ai/test_validators.py:32: AssertionError
+___________________ test_missing_domain_dot[user@localhost] ____________________
+
+email = 'user@localhost'
+
+    @pytest.mark.parametrize("email", [
+        "user@localhost",
+        "user@example",
+        "user@",
+        "first.last@example",
+    ])
+    def test_missing_domain_dot(email):
+>       assert is_valid_email(email) is False
+E       AssertionError: assert True is False
+E        +  where True = is_valid_email('user@localhost')
+
+tests_ai/test_validators.py:42: AssertionError
+____________________ test_missing_domain_dot[user@example] _____________________
+
+email = 'user@example'
+
+    @pytest.mark.parametrize("email", [
+        "user@localhost",
+        "user@example",
+        "user@",
+        "first.last@example",
+    ])
+    def test_missing_domain_dot(email):
+>       assert is_valid_email(email) is False
+E       AssertionError: assert True is False
+E        +  where True = is_valid_email('user@example')
+
+tests_ai/test_validators.py:42: AssertionError
+________________________ test_missing_domain_dot[user@] ________________________
+
+email = 'user@'
+
+    @pytest.mark.parametrize("email", [
+        "user@localhost",
+        "user@example",
+        "user@",
+        "first.last@example",
+    ])
+    def test_missing_domain_dot(email):
+>       assert is_valid_email(email) is False
+E       AssertionError: assert True is False
+E        +  where True = is_valid_email('user@')
+
+tests_ai/test_validators.py:42: AssertionError
+_________________ test_missing_domain_dot[first.last@example] __________________
+
+email = 'first.last@example'
+
+    @pytest.mark.parametrize("email", [
+        "user@localhost",
+        "user@example",
+        "user@",
+        "first.last@example",
+    ])
+    def test_missing_domain_dot(email):
+>       assert is_valid_email(email) is False
+E       AssertionError: assert True is False
+E        +  where True = is_valid_email('first.last@example')
+
+tests_ai/test_validators.py:42: AssertionError
+_____________________ test_empty_local_part[@example.com] ______________________
+
+email = '@example.com'
+
+    @pytest.mark.parametrize("email", [
+        "@example.com",
+        "@b.co",
+    ])
+    def test_empty_local_part(email):
+>       assert is_valid_email(email) is False
+E       AssertionError: assert True is False
+E        +  where True = is_valid_email('@example.com')
+
+tests_ai/test_validators.py:50: AssertionError
+_________________________ test_empty_local_part[@b.co] _________________________
+
+email = '@b.co'
+
+    @pytest.mark.parametrize("email", [
+        "@example.com",
+        "@b.co",
+    ])
+    def test_empty_local_part(email):
+>       assert is_valid_email(email) is False
+E       AssertionError: assert True is False
+E        +  where True = is_valid_email('@b.co')
+
+tests_ai/test_validators.py:50: AssertionError
+=========================== short test summary info ============================
+FAILED tests_ai/test_validators.py::test_multiple_at[a@@b.com] - AssertionErr...
+FAILED tests_ai/test_validators.py::test_multiple_at[a@b@c.com] - AssertionEr...
+FAILED tests_ai/test_validators.py::test_multiple_at[a@b.com@c.org] - Asserti...
+FAILED tests_ai/test_validators.py::test_missing_domain_dot[user@localhost]
+FAILED tests_ai/test_validators.py::test_missing_domain_dot[user@example] - A...
+FAILED tests_ai/test_validators.py::test_missing_domain_dot[user@] - Assertio...
+FAILED tests_ai/test_validators.py::test_missing_domain_dot[first.last@example]
+FAILED tests_ai/test_validators.py::test_empty_local_part[@example.com] - Ass...
+FAILED tests_ai/test_validators.py::test_empty_local_part[@b.co] - AssertionE...
+========================= 9 failed, 30 passed in 0.06s =========================

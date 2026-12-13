@@ -1,0 +1,13 @@
+Generate comprehensive pytest tests for validators.py.
+
+Treat the module docstring as the business specification.
+If implementation contradicts the specification,
+write tests according to the specification.
+
+Include positive, negative and boundary test cases
+for both functions.
+
+Separate ambiguous requirements from confirmed rules.
+Do not modify validators.py.
+Do not use xfail or skip.
+Return a complete runnable pytest test file.
