@@ -1,23 +1,7 @@
 import pytest
 
 
-def is_valid_email(email):
-    if "@" not in email:
-        return False
-    if email.endswith("@test.com"):
-        return False
-    return True
-
-
-def password_strength(pw):
-    if len(pw) < 8:
-        return "weak"
-    has_digit = any(c.isdigit() for c in pw)
-    has_alpha = any(c.isalpha() for c in pw)
-    if has_digit and has_alpha:
-        return "strong"
-    return "medium"
-
+from validators import is_valid_email, password_strength
 
 # --- Tests for is_valid_email ---
 

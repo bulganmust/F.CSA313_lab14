@@ -1,0 +1,108 @@
+============================= test session starts ==============================
+platform linux -- Python 3.14.4, pytest-9.2.0, pluggy-1.7.0 -- /home/bulgan/lab14-ai-qa/venv/bin/python
+cachedir: .pytest_cache
+rootdir: /tmp/lab14-code-only
+collecting ... collected 38 items
+
+test_validators.py::test_is_valid_email_positive[user@example.com] PASSED [  2%]
+test_validators.py::test_is_valid_email_positive[first.last+tag@sub.domain.org] PASSED [  5%]
+test_validators.py::test_is_valid_email_positive[@] PASSED               [  7%]
+test_validators.py::test_is_valid_email_positive[user@test.com.org] PASSED [ 10%]
+test_validators.py::test_is_valid_email_positive[user@test.com ] PASSED  [ 13%]
+test_validators.py::test_is_valid_email_positive[a@b] PASSED             [ 15%]
+test_validators.py::test_is_valid_email_negative[] PASSED                [ 18%]
+test_validators.py::test_is_valid_email_negative[plainaddress] PASSED    [ 21%]
+test_validators.py::test_is_valid_email_negative[user.example.com] PASSED [ 23%]
+test_validators.py::test_is_valid_email_negative[user@test.com] PASSED   [ 26%]
+test_validators.py::test_is_valid_email_negative[@test.com] PASSED       [ 28%]
+test_validators.py::test_is_valid_email_negative[a@test.com] PASSED      [ 31%]
+test_validators.py::test_is_valid_email_boundary[@-True] PASSED          [ 34%]
+test_validators.py::test_is_valid_email_boundary[x@test.com-False] PASSED [ 36%]
+test_validators.py::test_is_valid_email_boundary[x@test.comx-True] PASSED [ 39%]
+test_validators.py::test_is_valid_email_boundary[x@test.com\n-True] PASSED [ 42%]
+test_validators.py::test_is_valid_email_boundary[@@test.com-False] PASSED [ 44%]
+test_validators.py::test_is_valid_email_non_string_raises PASSED         [ 47%]
+test_validators.py::test_password_strength_positive_and_negative[abc12345-strong] PASSED [ 50%]
+test_validators.py::test_password_strength_positive_and_negative[Password123!-strong] PASSED [ 52%]
+test_validators.py::test_password_strength_positive_and_negative[abcdefgh-medium] PASSED [ 55%]
+test_validators.py::test_password_strength_positive_and_negative[12345678-medium] PASSED [ 57%]
+test_validators.py::test_password_strength_positive_and_negative[!@#$%^&*()-medium] PASSED [ 60%]
+test_validators.py::test_password_strength_positive_and_negative[abc123-weak] PASSED [ 63%]
+test_validators.py::test_password_strength_positive_and_negative[-weak] PASSED [ 65%]
+test_validators.py::test_password_strength_boundary[1234567-weak] PASSED [ 68%]
+test_validators.py::test_password_strength_boundary[abcdefg-weak] PASSED [ 71%]
+test_validators.py::test_password_strength_boundary[abc1234-weak] PASSED [ 73%]
+test_validators.py::test_password_strength_boundary[1234567a-strong] PASSED [ 76%]
+test_validators.py::test_password_strength_boundary[a1234567-strong] PASSED [ 78%]
+test_validators.py::test_password_strength_boundary[aaaaaaaa-medium] PASSED [ 81%]
+test_validators.py::test_password_strength_boundary[11111111-medium] PASSED [ 84%]
+test_validators.py::test_password_strength_boundary[1234567!-medium] PASSED [ 86%]
+test_validators.py::test_password_strength_boundary[abcdefg!-medium] PASSED [ 89%]
+test_validators.py::test_password_strength_boundary[       1-strong] FAILED [ 92%]
+test_validators.py::test_password_strength_boundary[       a-strong] FAILED [ 94%]
+test_validators.py::test_password_strength_boundary[        -medium] PASSED [ 97%]
+test_validators.py::test_password_strength_non_iterable_raises PASSED    [100%]
+
+=================================== FAILURES ===================================
+_______________ test_password_strength_boundary[       1-strong] _______________
+
+pw = '       1', expected = 'strong'
+
+    @pytest.mark.parametrize(
+        ("pw", "expected"),
+        [
+            ("1234567", "weak"),
+            ("abcdefg", "weak"),
+            ("abc1234", "weak"),
+            ("1234567a", "strong"),
+            ("a1234567", "strong"),
+            ("aaaaaaaa", "medium"),
+            ("11111111", "medium"),
+            ("1234567!", "medium"),
+            ("abcdefg!", "medium"),
+            ("       1", "strong"),
+            ("       a", "strong"),
+            ("        ", "medium"),
+        ],
+    )
+    def test_password_strength_boundary(pw, expected):
+>       assert password_strength(pw) == expected
+E       AssertionError: assert 'medium' == 'strong'
+E         
+E         - strong
+E         + medium
+
+test_validators.py:95: AssertionError
+_______________ test_password_strength_boundary[       a-strong] _______________
+
+pw = '       a', expected = 'strong'
+
+    @pytest.mark.parametrize(
+        ("pw", "expected"),
+        [
+            ("1234567", "weak"),
+            ("abcdefg", "weak"),
+            ("abc1234", "weak"),
+            ("1234567a", "strong"),
+            ("a1234567", "strong"),
+            ("aaaaaaaa", "medium"),
+            ("11111111", "medium"),
+            ("1234567!", "medium"),
+            ("abcdefg!", "medium"),
+            ("       1", "strong"),
+            ("       a", "strong"),
+            ("        ", "medium"),
+        ],
+    )
+    def test_password_strength_boundary(pw, expected):
+>       assert password_strength(pw) == expected
+E       AssertionError: assert 'medium' == 'strong'
+E         
+E         - strong
+E         + medium
+
+test_validators.py:95: AssertionError
+=========================== short test summary info ============================
+FAILED test_validators.py::test_password_strength_boundary[       1-strong]
+FAILED test_validators.py::test_password_strength_boundary[       a-strong]
+========================= 2 failed, 36 passed in 0.08s =========================
