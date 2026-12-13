@@ -1,0 +1,109 @@
+============================= test session starts ==============================
+platform linux -- Python 3.14.4, pytest-9.2.0, pluggy-1.7.0 -- /home/bulgan/lab14-ai-qa/venv/bin/python3
+cachedir: .pytest_cache
+rootdir: /home/bulgan/lab14-ai-qa
+configfile: pyproject.toml
+collecting ... collected 38 items
+
+tests_ai_code_only/test_validators.py::test_is_valid_email_positive[user@example.com] PASSED [  2%]
+tests_ai_code_only/test_validators.py::test_is_valid_email_positive[first.last+tag@sub.domain.org] PASSED [  5%]
+tests_ai_code_only/test_validators.py::test_is_valid_email_positive[@] PASSED [  7%]
+tests_ai_code_only/test_validators.py::test_is_valid_email_positive[user@test.com.org] PASSED [ 10%]
+tests_ai_code_only/test_validators.py::test_is_valid_email_positive[user@test.com ] PASSED [ 13%]
+tests_ai_code_only/test_validators.py::test_is_valid_email_positive[a@b] PASSED [ 15%]
+tests_ai_code_only/test_validators.py::test_is_valid_email_negative[] PASSED [ 18%]
+tests_ai_code_only/test_validators.py::test_is_valid_email_negative[plainaddress] PASSED [ 21%]
+tests_ai_code_only/test_validators.py::test_is_valid_email_negative[user.example.com] PASSED [ 23%]
+tests_ai_code_only/test_validators.py::test_is_valid_email_negative[user@test.com] PASSED [ 26%]
+tests_ai_code_only/test_validators.py::test_is_valid_email_negative[@test.com] PASSED [ 28%]
+tests_ai_code_only/test_validators.py::test_is_valid_email_negative[a@test.com] PASSED [ 31%]
+tests_ai_code_only/test_validators.py::test_is_valid_email_boundary[@-True] PASSED [ 34%]
+tests_ai_code_only/test_validators.py::test_is_valid_email_boundary[x@test.com-False] PASSED [ 36%]
+tests_ai_code_only/test_validators.py::test_is_valid_email_boundary[x@test.comx-True] PASSED [ 39%]
+tests_ai_code_only/test_validators.py::test_is_valid_email_boundary[x@test.com\n-True] PASSED [ 42%]
+tests_ai_code_only/test_validators.py::test_is_valid_email_boundary[@@test.com-False] PASSED [ 44%]
+tests_ai_code_only/test_validators.py::test_is_valid_email_non_string_raises PASSED [ 47%]
+tests_ai_code_only/test_validators.py::test_password_strength_positive_and_negative[abc12345-strong] PASSED [ 50%]
+tests_ai_code_only/test_validators.py::test_password_strength_positive_and_negative[Password123!-strong] PASSED [ 52%]
+tests_ai_code_only/test_validators.py::test_password_strength_positive_and_negative[abcdefgh-medium] PASSED [ 55%]
+tests_ai_code_only/test_validators.py::test_password_strength_positive_and_negative[12345678-medium] PASSED [ 57%]
+tests_ai_code_only/test_validators.py::test_password_strength_positive_and_negative[!@#$%^&*()-medium] PASSED [ 60%]
+tests_ai_code_only/test_validators.py::test_password_strength_positive_and_negative[abc123-weak] PASSED [ 63%]
+tests_ai_code_only/test_validators.py::test_password_strength_positive_and_negative[-weak] PASSED [ 65%]
+tests_ai_code_only/test_validators.py::test_password_strength_boundary[1234567-weak] PASSED [ 68%]
+tests_ai_code_only/test_validators.py::test_password_strength_boundary[abcdefg-weak] PASSED [ 71%]
+tests_ai_code_only/test_validators.py::test_password_strength_boundary[abc1234-weak] PASSED [ 73%]
+tests_ai_code_only/test_validators.py::test_password_strength_boundary[1234567a-strong] PASSED [ 76%]
+tests_ai_code_only/test_validators.py::test_password_strength_boundary[a1234567-strong] PASSED [ 78%]
+tests_ai_code_only/test_validators.py::test_password_strength_boundary[aaaaaaaa-medium] PASSED [ 81%]
+tests_ai_code_only/test_validators.py::test_password_strength_boundary[11111111-medium] PASSED [ 84%]
+tests_ai_code_only/test_validators.py::test_password_strength_boundary[1234567!-medium] PASSED [ 86%]
+tests_ai_code_only/test_validators.py::test_password_strength_boundary[abcdefg!-medium] PASSED [ 89%]
+tests_ai_code_only/test_validators.py::test_password_strength_boundary[       1-strong] FAILED [ 92%]
+tests_ai_code_only/test_validators.py::test_password_strength_boundary[       a-strong] FAILED [ 94%]
+tests_ai_code_only/test_validators.py::test_password_strength_boundary[        -medium] PASSED [ 97%]
+tests_ai_code_only/test_validators.py::test_password_strength_non_iterable_raises PASSED [100%]
+
+=================================== FAILURES ===================================
+_______________ test_password_strength_boundary[       1-strong] _______________
+
+pw = '       1', expected = 'strong'
+
+    @pytest.mark.parametrize(
+        ("pw", "expected"),
+        [
+            ("1234567", "weak"),
+            ("abcdefg", "weak"),
+            ("abc1234", "weak"),
+            ("1234567a", "strong"),
+            ("a1234567", "strong"),
+            ("aaaaaaaa", "medium"),
+            ("11111111", "medium"),
+            ("1234567!", "medium"),
+            ("abcdefg!", "medium"),
+            ("       1", "strong"),
+            ("       a", "strong"),
+            ("        ", "medium"),
+        ],
+    )
+    def test_password_strength_boundary(pw, expected):
+>       assert password_strength(pw) == expected
+E       AssertionError: assert 'medium' == 'strong'
+E         
+E         - strong
+E         + medium
+
+tests_ai_code_only/test_validators.py:111: AssertionError
+_______________ test_password_strength_boundary[       a-strong] _______________
+
+pw = '       a', expected = 'strong'
+
+    @pytest.mark.parametrize(
+        ("pw", "expected"),
+        [
+            ("1234567", "weak"),
+            ("abcdefg", "weak"),
+            ("abc1234", "weak"),
+            ("1234567a", "strong"),
+            ("a1234567", "strong"),
+            ("aaaaaaaa", "medium"),
+            ("11111111", "medium"),
+            ("1234567!", "medium"),
+            ("abcdefg!", "medium"),
+            ("       1", "strong"),
+            ("       a", "strong"),
+            ("        ", "medium"),
+        ],
+    )
+    def test_password_strength_boundary(pw, expected):
+>       assert password_strength(pw) == expected
+E       AssertionError: assert 'medium' == 'strong'
+E         
+E         - strong
+E         + medium
+
+tests_ai_code_only/test_validators.py:111: AssertionError
+=========================== short test summary info ============================
+FAILED tests_ai_code_only/test_validators.py::test_password_strength_boundary[       1-strong]
+FAILED tests_ai_code_only/test_validators.py::test_password_strength_boundary[       a-strong]
+========================= 2 failed, 36 passed in 0.06s =========================
