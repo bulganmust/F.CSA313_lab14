@@ -4,6 +4,7 @@ cachedir: .pytest_cache
 rootdir: /home/bulgan/lab14-ai-qa
 configfile: pyproject.toml
 testpaths: tests_ai, test_check_staff.py
+plugins: platformdirs-4.14.10
 collecting ... collected 74 items
 
 tests_ai/test_validators.py::test_valid_email[a@b.co] PASSED             [  1%]
@@ -81,4 +82,4 @@ test_check_staff.py::test_validity_placeholder_not_double_counted PASSED [ 97%]
 test_check_staff.py::test_completeness_optional_whitespace PASSED        [ 98%]
 test_check_staff.py::test_completeness_required_whitespace PASSED        [100%]
 
-============================== 74 passed in 0.06s ==============================
+============================== 74 passed in 0.14s ==============================
