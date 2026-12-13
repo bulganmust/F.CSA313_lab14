@@ -1,0 +1,18 @@
+Row 29 | email | '' | normalized='' | missing=True
+Row 53 | room | 'мэдээлэл байхгүй' | normalized='мэдээлэл байхгүй' | missing=True
+Row 56 | email | '' | normalized='' | missing=True
+Row 66 | email | '' | normalized='' | missing=True
+Row 69 | email | '' | normalized='' | missing=True
+Row 85 | ext_phone | '0' | normalized='0' | missing=True
+Row 91 | room | 'мэдээлэл байхгvй' | normalized='мэдээлэл байхгvй' | missing=False
+Row 94 | ext_phone | '0' | normalized='0' | missing=True
+Row 95 | room | ' ' | normalized='' | missing=True
+Row 105 | email | '' | normalized='' | missing=True
+Row 141 | email | '' | normalized='' | missing=True
+Row 143 | email | '' | normalized='' | missing=True
+Row 152 | room | 'мэдээлэл байхгvй' | normalized='мэдээлэл байхгvй' | missing=False
+Row 160 | email | '' | normalized='' | missing=True
+Row 199 | room | 'мэдээлэл байхгүй' | normalized='мэдээлэл байхгүй' | missing=True
+Row 219 | room | 'мэдээлэл байхгvй' | normalized='мэдээлэл байхгvй' | missing=False
+Row 233 | ext_phone | '0' | normalized='0' | missing=True
+Row 259 | room | '-' | normalized='-' | missing=True

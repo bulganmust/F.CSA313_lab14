@@ -1,0 +1,44 @@
+============================= test session starts ==============================
+platform linux -- Python 3.14.4, pytest-9.2.0, pluggy-1.7.0 -- /home/bulgan/lab14-ai-qa/venv/bin/python3
+cachedir: .pytest_cache
+rootdir: /home/bulgan/lab14-ai-qa
+configfile: pyproject.toml
+collecting ... collected 35 items
+
+test_check_staff.py::test_u1_exact_duplicate_is_found PASSED             [  2%]
+test_check_staff.py::test_u1_clean_rows_have_no_duplicates PASSED        [  5%]
+test_check_staff.py::test_u2_conflicting_staff_id PASSED                 [  8%]
+test_check_staff.py::test_completeness_empty_required PASSED             [ 11%]
+test_check_staff.py::test_completeness_placeholder PASSED                [ 14%]
+test_check_staff.py::test_completeness_clean PASSED                      [ 17%]
+test_check_staff.py::test_completeness_optional_empty PASSED             [ 20%]
+test_check_staff.py::test_validity_invalid_email PASSED                  [ 22%]
+test_check_staff.py::test_validity_multiple_emails PASSED                [ 25%]
+test_check_staff.py::test_validity_invalid_phone PASSED                  [ 28%]
+test_check_staff.py::test_validity_invalid_room PASSED                   [ 31%]
+test_check_staff.py::test_validity_invalid_date PASSED                   [ 34%]
+test_check_staff.py::test_validity_future_hire_date PASSED               [ 37%]
+test_check_staff.py::test_validity_invalid_staff_id PASSED               [ 40%]
+test_check_staff.py::test_validity_invalid_updated_at PASSED             [ 42%]
+test_check_staff.py::test_validity_clean PASSED                          [ 45%]
+test_check_staff.py::test_validity_missing_not_double_counted PASSED     [ 48%]
+test_check_staff.py::test_consistency_latin_letter PASSED                [ 51%]
+test_check_staff.py::test_consistency_extra_space PASSED                 [ 54%]
+test_check_staff.py::test_consistency_invalid_education PASSED           [ 57%]
+test_check_staff.py::test_consistency_invalid_job_title PASSED           [ 60%]
+test_check_staff.py::test_consistency_clean PASSED                       [ 62%]
+test_check_staff.py::test_accuracy_unknown_unit PASSED                   [ 65%]
+test_check_staff.py::test_accuracy_wrong_unit_name PASSED                [ 68%]
+test_check_staff.py::test_accuracy_clean PASSED                          [ 71%]
+test_check_staff.py::test_timeliness_stale PASSED                        [ 74%]
+test_check_staff.py::test_timeliness_boundary PASSED                     [ 77%]
+test_check_staff.py::test_timeliness_clean PASSED                        [ 80%]
+test_check_staff.py::test_k_anonymity_unique PASSED                      [ 82%]
+test_check_staff.py::test_k_anonymity_shared PASSED                      [ 85%]
+test_check_staff.py::test_k_anonymity_mixed PASSED                       [ 88%]
+test_check_staff.py::test_completeness_latin_v_placeholder PASSED        [ 91%]
+test_check_staff.py::test_validity_placeholder_not_double_counted PASSED [ 94%]
+test_check_staff.py::test_completeness_optional_whitespace PASSED        [ 97%]
+test_check_staff.py::test_completeness_required_whitespace PASSED        [100%]
+
+============================== 35 passed in 0.05s ==============================

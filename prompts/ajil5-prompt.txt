@@ -1,0 +1,26 @@
+You are a data quality QA engineer.
+
+Analyze the supplied DATA_DICTIONARY.md and the
+first 10 synthetic records of staff.csv.
+
+Identify data quality rules for:
+
+1. Uniqueness
+2. Completeness
+3. Validity
+4. Consistency
+5. Accuracy
+6. Timeliness
+
+For each rule provide:
+- Rule ID
+- Field
+- Validation condition
+- Quality dimension
+- Source specification
+
+Do not invent requirements.
+Identify ambiguous requirements separately.
+Explain Cyrillic and Latin lookalike detection.
+Avoid counting the same missing value twice.
+Do not generate Python code.
